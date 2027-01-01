@@ -1,0 +1,126 @@
+FrameWidgetClass {
+ Name "PPS_SquadWindow"
+ "Ignore Cursor" 1
+ {
+  OverlayWidgetClass "{6AC062AF9DB9E31A}" {
+   Name "Panel"
+   Slot FrameWidgetSlot "{6AC062AF9DB9E31B}" {
+    Anchor 1 0 1 0
+    PositionX -32
+    OffsetLeft -32
+    PositionY 96
+    OffsetTop 96
+    OffsetRight 0
+    OffsetBottom 0
+    Alignment 1 0
+    SizeToContent 1
+   }
+   "Ignore Cursor" 1
+   {
+    ImageWidgetClass "{6AC062AF9DB9E300}" {
+     Name "Background"
+     Slot OverlayWidgetSlot "{6AC062AF9DB9E301}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Color 0.02 0.025 0.022 0.97
+    }
+    VerticalLayoutWidgetClass "{6AC062AF9DB9E318}" {
+     Name "Content"
+     Slot OverlayWidgetSlot "{6AC062AF9DB9E319}" {
+      Padding 20 14 20 14
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     {
+      HorizontalLayoutWidgetClass "{6AC062AF9DB9E308}" {
+       Name "Header"
+       Slot LayoutSlot "{6AC062AF9DB9E309}" {
+       }
+       {
+        TextWidgetClass "{6AC062AF9DB9E303}" {
+         Name "Title"
+         Slot LayoutSlot "{6AC062AF9DB9E304}" {
+          SizeMode Fill
+         }
+         Color 1 1 1 1
+         Text "MY SQUAD"
+         "Font Size" 26
+         "Min Font Size" 26
+         FontProperties FontProperties "{6AC062AF9DB9E302}" {
+          Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+         }
+        }
+        TextWidgetClass "{6AC062AF9DB9E306}" {
+         Name "Count"
+         Slot LayoutSlot "{6AC062AF9DB9E307}" {
+          VerticalAlign 1
+         }
+         Color 0.761 0.392 0.078 1
+         Text ""
+         "Font Size" 26
+         "Min Font Size" 26
+         FontProperties FontProperties "{6AC062AF9DB9E305}" {
+          Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+         }
+        }
+       }
+      }
+      ImageWidgetClass "{6AC062AF9DB9E30A}" {
+       Name "Line"
+       Slot LayoutSlot "{6AC062AF9DB9E30B}" {
+        Padding 0 6 0 6
+       }
+       Color 0.761 0.392 0.078 1
+       Size 480 2
+      }
+      TextWidgetClass "{6AC062AF9DB9E30D}" {
+       Name "Message"
+       Slot LayoutSlot "{6AC062AF9DB9E30E}" {
+        Padding 0 4 0 4
+       }
+       Color 0.8 0.8 0.8 1
+       Text ""
+       "Font Size" 18
+       "Min Font Size" 18
+       FontProperties FontProperties "{6AC062AF9DB9E30C}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      HorizontalLayoutWidgetClass "{6AC062AF9DB9E313}" {
+       Name "Columns"
+       Slot LayoutSlot "{6AC062AF9DB9E314}" {
+       }
+       {
+        VerticalLayoutWidgetClass "{6AC062AF9DB9E30F}" {
+         Name "Column0"
+         Slot LayoutSlot "{6AC062AF9DB9E310}" {
+          Padding 0 0 20 0
+         }
+        }
+        VerticalLayoutWidgetClass "{6AC062AF9DB9E311}" {
+         Name "Column1"
+         Slot LayoutSlot "{6AC062AF9DB9E312}" {
+         }
+        }
+       }
+      }
+      RichTextWidgetClass "{6AC062AF9DB9E316}" {
+       Name "Footer"
+       Slot LayoutSlot "{6AC062AF9DB9E317}" {
+        Padding 0 6 0 0
+       }
+       Color 0.6 0.6 0.6 1
+       Text ""
+       "Font Size" 15
+       "Min Font Size" 15
+       FontProperties FontProperties "{6AC062AF9DB9E315}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

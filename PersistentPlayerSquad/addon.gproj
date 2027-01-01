@@ -1,0 +1,8 @@
+GameProject {
+ ID "PersistentPlayerSquad"
+ GUID "6C42B7B3D9380B5C"
+ TITLE "Veterans - Persistent AI Squad"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+}

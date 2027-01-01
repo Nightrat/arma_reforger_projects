@@ -1,0 +1,11 @@
+ButtonWidgetClass : "{0022F0B45ADBC5AC}UI/layouts/WidgetLibrary/EditBox/WLib_EditBox.layout" {
+ Slot AlignableSlot "{5538C206F1963489}" {
+  Padding 0 0 0 2
+ }
+ components {
+  SCR_EditBoxComponent "{547290FFBD5B33E9}" {
+   m_bUseLabel 0
+   m_fSizeWithoutLabel 40
+  }
+ }
+}

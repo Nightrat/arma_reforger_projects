@@ -1,0 +1,540 @@
+FrameWidgetClass {
+ Name "PPS_PlayerMenu"
+ {
+  OverlayWidgetClass "{6AC062AF9DB9E669}" {
+   Name "Panel"
+   Slot FrameWidgetSlot "{6AC062AF9DB9E66A}" {
+    Anchor 0.5 0.5 0.5 0.5
+    PositionX 0
+    OffsetLeft 0
+    PositionY 0
+    OffsetTop 0
+    OffsetRight 0
+    OffsetBottom 0
+    Alignment 0.5 0.5
+    SizeToContent 1
+   }
+   {
+    ImageWidgetClass "{6AC062AF9DB9E667}" {
+     Name "Background"
+     Slot OverlayWidgetSlot "{6AC062AF9DB9E668}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Color 0.02 0.025 0.022 0.97
+    }
+    VerticalLayoutWidgetClass "{6AC062AF9DB9E665}" {
+     Name "Content"
+     Slot OverlayWidgetSlot "{6AC062AF9DB9E666}" {
+      Padding 32 22 32 22
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     {
+      TextWidgetClass "{6AC062AF9DB9E647}" {
+       Name "Title"
+       Slot LayoutSlot "{6AC062AF9DB9E648}" {
+       }
+       Color 1 1 1 1
+       Text "MY SOLDIER"
+       "Font Size" 26
+       "Min Font Size" 26
+       FontProperties FontProperties "{6AC062AF9DB9E646}" {
+        Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+       }
+      }
+      ImageWidgetClass "{6AC062AF9DB9E649}" {
+       Name "Line"
+       Slot LayoutSlot "{6AC062AF9DB9E64A}" {
+        Padding 0 6 0 14
+       }
+       Color 0.761 0.392 0.078 1
+       Size 1380 2
+      }
+      TextWidgetClass "{6AC062AF9DB9E64C}" {
+       Name "Message"
+       Slot LayoutSlot "{6AC062AF9DB9E64D}" {
+        Padding 0 0 0 10
+       }
+       Color 0.95 0.65 0.15 1
+       Text ""
+       "Font Size" 18
+       "Min Font Size" 18
+       FontProperties FontProperties "{6AC062AF9DB9E64B}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      HorizontalLayoutWidgetClass "{6AC062AF9DB9E656}" {
+       Name "Columns"
+       Slot LayoutSlot "{6AC062AF9DB9E657}" {
+       }
+       {
+        VerticalLayoutWidgetClass "{6AC062AF9DB9E644}" {
+         Name "FaceColumn"
+         Slot LayoutSlot "{6AC062AF9DB9E645}" {
+          Padding 0 0 16 0
+         }
+         {
+          SizeLayoutWidgetClass "{6AC062AF9DB9E61F}" {
+           Name "FacePreviewSize"
+           Slot LayoutSlot "{6AC062AF9DB9E620}" {
+           }
+           AllowWidthOverride 1
+           WidthOverride 500
+           AllowHeightOverride 1
+           HeightOverride 500
+           {
+            OverlayWidgetClass "{6AC062AF9DB9E61D}" {
+             Name "FacePreviewOverlay"
+             Slot AlignableSlot "{6AC062AF9DB9E61E}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+             }
+             {
+              ImageWidgetClass "{6AC062AF9DB9E619}" {
+               Name "FacePreviewBackground"
+               Slot OverlayWidgetSlot "{6AC062AF9DB9E61A}" {
+                HorizontalAlign 3
+                VerticalAlign 3
+               }
+               Color 0.08 0.09 0.085 1
+              }
+              ItemPreviewWidgetClass "{6AC062AF9DB9E61B}" {
+               Name "FacePreview"
+               Slot OverlayWidgetSlot "{6AC062AF9DB9E61C}" {
+                HorizontalAlign 3
+                VerticalAlign 3
+               }
+               "Is Visible" 0
+               "Use Engine Scale" 0
+               xscale 1
+               yscale 1
+               Filter Bilinear
+               Format LDR
+               "Use clear color" 1
+               "Clear Color" 0 0 0 0
+               "Blend mode" Blend
+              }
+             }
+            }
+           }
+          }
+          VerticalLayoutWidgetClass "{6AC062AF9DB9E642}" {
+           Name "Choices"
+           Slot LayoutSlot "{6AC062AF9DB9E643}" {
+            Padding 0 8 0 0
+           }
+           {
+            HorizontalLayoutWidgetClass "{6AC062AF9DB9E62A}" {
+             Name "FaceRow"
+             Slot LayoutSlot "{6AC062AF9DB9E62B}" {
+              Padding 0 8 0 0
+             }
+             {
+              SizeLayoutWidgetClass "{6AC062AF9DB9E624}" {
+               Name "FaceNameSize"
+               Slot LayoutSlot "{6AC062AF9DB9E625}" {
+                VerticalAlign 1
+               }
+               AllowWidthOverride 1
+               WidthOverride 240
+               AllowHeightOverride 1
+               HeightOverride 36
+               {
+                TextWidgetClass "{6AC062AF9DB9E622}" {
+                 Name "FaceName"
+                 Slot AlignableSlot "{6AC062AF9DB9E623}" {
+                  VerticalAlign 1
+                 }
+                 Color 1 1 1 1
+                 Text ""
+                 "Font Size" 19
+                 "Min Font Size" 19
+                 FontProperties FontProperties "{6AC062AF9DB9E621}" {
+                  Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+                 }
+                }
+               }
+              }
+              ButtonWidgetClass "{6AC062AF9DB9E626}" : "{08CF3B69CB1ACBC4}UI/layouts/WidgetLibrary/Buttons/WLib_NavigationButton.layout" {
+               Name "PreviousFace"
+               Slot LayoutSlot "{6AC062AF9DB9E627}" {
+                Padding 0 0 24 0
+               }
+               components {
+                SCR_InputButtonComponent "{5D346C3DD81D95CD}" {
+                 m_sSoundClicked "SOUND_FE_BUTTON_FILTER_ON"
+                 m_sActionName "MenuTabLeft"
+                 m_sLabel "Previous"
+                }
+               }
+              }
+              ButtonWidgetClass "{6AC062AF9DB9E628}" : "{08CF3B69CB1ACBC4}UI/layouts/WidgetLibrary/Buttons/WLib_NavigationButton.layout" {
+               Name "NextFace"
+               Slot LayoutSlot "{6AC062AF9DB9E629}" {
+                Padding 0 0 24 0
+               }
+               components {
+                SCR_InputButtonComponent "{5D346C3DD81D95CD}" {
+                 m_sSoundClicked "SOUND_FE_BUTTON_FILTER_ON"
+                 m_sActionName "MenuTabRight"
+                 m_sLabel "Next"
+                }
+               }
+              }
+             }
+            }
+            HorizontalLayoutWidgetClass "{6AC062AF9DB9E635}" {
+             Name "PaintRow"
+             Slot LayoutSlot "{6AC062AF9DB9E636}" {
+              Padding 0 8 0 0
+             }
+             {
+              SizeLayoutWidgetClass "{6AC062AF9DB9E62F}" {
+               Name "PaintNameSize"
+               Slot LayoutSlot "{6AC062AF9DB9E630}" {
+                VerticalAlign 1
+               }
+               AllowWidthOverride 1
+               WidthOverride 240
+               AllowHeightOverride 1
+               HeightOverride 36
+               {
+                TextWidgetClass "{6AC062AF9DB9E62D}" {
+                 Name "PaintName"
+                 Slot AlignableSlot "{6AC062AF9DB9E62E}" {
+                  VerticalAlign 1
+                 }
+                 Color 1 1 1 1
+                 Text ""
+                 "Font Size" 19
+                 "Min Font Size" 19
+                 FontProperties FontProperties "{6AC062AF9DB9E62C}" {
+                  Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+                 }
+                }
+               }
+              }
+              ButtonWidgetClass "{6AC062AF9DB9E631}" : "{08CF3B69CB1ACBC4}UI/layouts/WidgetLibrary/Buttons/WLib_NavigationButton.layout" {
+               Name "PreviousPaint"
+               Slot LayoutSlot "{6AC062AF9DB9E632}" {
+                Padding 0 0 24 0
+               }
+               components {
+                SCR_InputButtonComponent "{5D346C3DD81D95CD}" {
+                 m_sSoundClicked "SOUND_FE_BUTTON_FILTER_ON"
+                 m_sActionName "MenuLeft"
+                 m_sLabel "Previous"
+                }
+               }
+              }
+              ButtonWidgetClass "{6AC062AF9DB9E633}" : "{08CF3B69CB1ACBC4}UI/layouts/WidgetLibrary/Buttons/WLib_NavigationButton.layout" {
+               Name "NextPaint"
+               Slot LayoutSlot "{6AC062AF9DB9E634}" {
+                Padding 0 0 24 0
+               }
+               components {
+                SCR_InputButtonComponent "{5D346C3DD81D95CD}" {
+                 m_sSoundClicked "SOUND_FE_BUTTON_FILTER_ON"
+                 m_sActionName "MenuRight"
+                 m_sLabel "Next"
+                }
+               }
+              }
+             }
+            }
+            HorizontalLayoutWidgetClass "{6AC062AF9DB9E640}" {
+             Name "VoiceRow"
+             Slot LayoutSlot "{6AC062AF9DB9E641}" {
+              Padding 0 8 0 0
+             }
+             {
+              SizeLayoutWidgetClass "{6AC062AF9DB9E63A}" {
+               Name "VoiceNameSize"
+               Slot LayoutSlot "{6AC062AF9DB9E63B}" {
+                VerticalAlign 1
+               }
+               AllowWidthOverride 1
+               WidthOverride 240
+               AllowHeightOverride 1
+               HeightOverride 36
+               {
+                TextWidgetClass "{6AC062AF9DB9E638}" {
+                 Name "VoiceName"
+                 Slot AlignableSlot "{6AC062AF9DB9E639}" {
+                  VerticalAlign 1
+                 }
+                 Color 1 1 1 1
+                 Text ""
+                 "Font Size" 19
+                 "Min Font Size" 19
+                 FontProperties FontProperties "{6AC062AF9DB9E637}" {
+                  Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+                 }
+                }
+               }
+              }
+              ButtonWidgetClass "{6AC062AF9DB9E63C}" : "{08CF3B69CB1ACBC4}UI/layouts/WidgetLibrary/Buttons/WLib_NavigationButton.layout" {
+               Name "PreviousVoice"
+               Slot LayoutSlot "{6AC062AF9DB9E63D}" {
+                Padding 0 0 24 0
+               }
+               components {
+                SCR_InputButtonComponent "{5D346C3DD81D95CD}" {
+                 m_sSoundClicked "SOUND_FE_BUTTON_FILTER_ON"
+                 m_sActionName "MenuUp"
+                 m_sLabel "Previous"
+                }
+               }
+              }
+              ButtonWidgetClass "{6AC062AF9DB9E63E}" : "{08CF3B69CB1ACBC4}UI/layouts/WidgetLibrary/Buttons/WLib_NavigationButton.layout" {
+               Name "NextVoice"
+               Slot LayoutSlot "{6AC062AF9DB9E63F}" {
+                Padding 0 0 24 0
+               }
+               components {
+                SCR_InputButtonComponent "{5D346C3DD81D95CD}" {
+                 m_sSoundClicked "SOUND_FE_BUTTON_FILTER_ON"
+                 m_sActionName "MenuDown"
+                 m_sLabel "Next"
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+        SizeLayoutWidgetClass "{6AC062AF9DB9E654}" {
+         Name "BodyPreviewSize"
+         Slot LayoutSlot "{6AC062AF9DB9E655}" {
+         }
+         AllowWidthOverride 1
+         WidthOverride 400
+         AllowHeightOverride 1
+         HeightOverride 660
+         {
+          OverlayWidgetClass "{6AC062AF9DB9E652}" {
+           Name "BodyPreviewOverlay"
+           Slot AlignableSlot "{6AC062AF9DB9E653}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           {
+            ImageWidgetClass "{6AC062AF9DB9E64E}" {
+             Name "BodyPreviewBackground"
+             Slot OverlayWidgetSlot "{6AC062AF9DB9E64F}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+             }
+             Color 0.08 0.09 0.085 1
+            }
+            ItemPreviewWidgetClass "{6AC062AF9DB9E650}" {
+             Name "BodyPreview"
+             Slot OverlayWidgetSlot "{6AC062AF9DB9E651}" {
+              HorizontalAlign 3
+              VerticalAlign 3
+             }
+             "Is Visible" 0
+             "Use Engine Scale" 0
+             xscale 1
+             yscale 1
+             Filter Bilinear
+             Format LDR
+             "Use clear color" 1
+             "Clear Color" 0 0 0 0
+             "Blend mode" Blend
+            }
+           }
+          }
+         }
+        }
+        SizeLayoutWidgetClass "{6AC062AF9DB9E617}" {
+         Name "LoadoutSize"
+         Slot LayoutSlot "{6AC062AF9DB9E618}" {
+          Padding 24 0 0 0
+         }
+         AllowWidthOverride 1
+         WidthOverride 440
+         AllowHeightOverride 1
+         HeightOverride 640
+         {
+          VerticalLayoutWidgetClass "{6AC062AF9DB9E615}" {
+           Name "Loadout"
+           Slot AlignableSlot "{6AC062AF9DB9E616}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           {
+            TextWidgetClass "{6AC062AF9DB9E601}" {
+             Name "LoadoutTitle"
+             Slot LayoutSlot "{6AC062AF9DB9E602}" {
+             }
+             Color 1 1 1 1
+             Text "MY LOADOUT"
+             "Font Size" 20
+             "Min Font Size" 20
+             FontProperties FontProperties "{6AC062AF9DB9E600}" {
+              Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+             }
+            }
+            TextWidgetClass "{6AC062AF9DB9E604}" {
+             Name "WeaponsTitle"
+             Slot LayoutSlot "{6AC062AF9DB9E605}" {
+              Padding 0 12 0 2
+             }
+             Color 0.761 0.392 0.078 1
+             Text "Weapons"
+             "Font Size" 16
+             "Min Font Size" 16
+             FontProperties FontProperties "{6AC062AF9DB9E603}" {
+              Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+             }
+            }
+            TextWidgetClass "{6AC062AF9DB9E607}" {
+             Name "Weapons"
+             Slot LayoutSlot "{6AC062AF9DB9E608}" {
+             }
+             Color 0.9 0.9 0.9 1
+             Text ""
+             "Font Size" 17
+             "Min Font Size" 17
+             Wrap 1
+             FontProperties FontProperties "{6AC062AF9DB9E606}" {
+              Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+             }
+            }
+            TextWidgetClass "{6AC062AF9DB9E60A}" {
+             Name "WornTitle"
+             Slot LayoutSlot "{6AC062AF9DB9E60B}" {
+              Padding 0 12 0 2
+             }
+             Color 0.761 0.392 0.078 1
+             Text "Clothing"
+             "Font Size" 16
+             "Min Font Size" 16
+             FontProperties FontProperties "{6AC062AF9DB9E609}" {
+              Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+             }
+            }
+            TextWidgetClass "{6AC062AF9DB9E60D}" {
+             Name "Worn"
+             Slot LayoutSlot "{6AC062AF9DB9E60E}" {
+             }
+             Color 0.9 0.9 0.9 1
+             Text ""
+             "Font Size" 17
+             "Min Font Size" 17
+             Wrap 1
+             FontProperties FontProperties "{6AC062AF9DB9E60C}" {
+              Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+             }
+            }
+            TextWidgetClass "{6AC062AF9DB9E610}" {
+             Name "CarriedTitle"
+             Slot LayoutSlot "{6AC062AF9DB9E611}" {
+              Padding 0 12 0 2
+             }
+             Color 0.761 0.392 0.078 1
+             Text "Carried"
+             "Font Size" 16
+             "Min Font Size" 16
+             FontProperties FontProperties "{6AC062AF9DB9E60F}" {
+              Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+             }
+            }
+            TextWidgetClass "{6AC062AF9DB9E613}" {
+             Name "Carried"
+             Slot LayoutSlot "{6AC062AF9DB9E614}" {
+             }
+             Color 0.75 0.75 0.75 1
+             Text ""
+             "Font Size" 16
+             "Min Font Size" 16
+             Wrap 1
+             FontProperties FontProperties "{6AC062AF9DB9E612}" {
+              Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+      HorizontalLayoutWidgetClass "{6AC062AF9DB9E663}" {
+       Name "Bottom"
+       Slot LayoutSlot "{6AC062AF9DB9E664}" {
+        Padding 0 14 0 0
+       }
+       {
+        HorizontalLayoutWidgetClass "{6AC062AF9DB9E65E}" {
+         Name "Buttons"
+         Slot LayoutSlot "{6AC062AF9DB9E65F}" {
+          SizeMode Fill
+          VerticalAlign 1
+         }
+         {
+          ButtonWidgetClass "{6AC062AF9DB9E658}" : "{08CF3B69CB1ACBC4}UI/layouts/WidgetLibrary/Buttons/WLib_NavigationButton.layout" {
+           Name "Apply"
+           Slot LayoutSlot "{6AC062AF9DB9E659}" {
+            Padding 0 0 24 0
+           }
+           components {
+            SCR_InputButtonComponent "{5D346C3DD81D95CD}" {
+             m_sSoundClicked "SOUND_FE_BUTTON_CONFIRM"
+             m_sActionName "MenuSave"
+             m_sLabel "Save choice"
+            }
+           }
+          }
+          ButtonWidgetClass "{6AC062AF9DB9E65A}" : "{08CF3B69CB1ACBC4}UI/layouts/WidgetLibrary/Buttons/WLib_NavigationButton.layout" {
+           Name "PlayVoice"
+           Slot LayoutSlot "{6AC062AF9DB9E65B}" {
+            Padding 0 0 24 0
+           }
+           components {
+            SCR_InputButtonComponent "{5D346C3DD81D95CD}" {
+             m_sSoundClicked "SOUND_FE_BUTTON_FILTER_ON"
+             m_sActionName "MenuEnable"
+             m_sLabel "Play voice sample"
+            }
+           }
+          }
+          ButtonWidgetClass "{6AC062AF9DB9E65C}" : "{08CF3B69CB1ACBC4}UI/layouts/WidgetLibrary/Buttons/WLib_NavigationButton.layout" {
+           Name "Back"
+           Slot LayoutSlot "{6AC062AF9DB9E65D}" {
+            Padding 0 0 24 0
+           }
+           components {
+            SCR_InputButtonComponent "{5D346C3DD81D95CD}" {
+             m_sSoundClicked "SOUND_FE_BUTTON_CANCEL"
+             m_sActionName "MenuBack"
+             m_sLabel "Close"
+            }
+           }
+          }
+         }
+        }
+        TextWidgetClass "{6AC062AF9DB9E661}" {
+         Name "Footer"
+         Slot LayoutSlot "{6AC062AF9DB9E662}" {
+          VerticalAlign 1
+         }
+         Color 0.6 0.6 0.6 1
+         Text ""
+         "Font Size" 15
+         "Min Font Size" 15
+         FontProperties FontProperties "{6AC062AF9DB9E660}" {
+          Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

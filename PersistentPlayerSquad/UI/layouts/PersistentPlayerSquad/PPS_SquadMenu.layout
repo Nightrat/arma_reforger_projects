@@ -1,0 +1,152 @@
+FrameWidgetClass {
+ Name "PPS_SquadMenu"
+ {
+  OverlayWidgetClass "{6AC062AF9DB9E81A}" {
+   Name "Panel"
+   Slot FrameWidgetSlot "{6AC062AF9DB9E81B}" {
+    Anchor 1 0 1 0
+    PositionX -32
+    OffsetLeft -32
+    PositionY 96
+    OffsetTop 96
+    OffsetRight 0
+    OffsetBottom 0
+    Alignment 1 0
+    SizeToContent 1
+   }
+   {
+    ImageWidgetClass "{6AC062AF9DB9E800}" {
+     Name "Background"
+     Slot OverlayWidgetSlot "{6AC062AF9DB9E801}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Color 0.02 0.025 0.022 0.97
+    }
+    VerticalLayoutWidgetClass "{6AC062AF9DB9E818}" {
+     Name "Content"
+     Slot OverlayWidgetSlot "{6AC062AF9DB9E819}" {
+      Padding 20 14 20 14
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     {
+      HorizontalLayoutWidgetClass "{6AC062AF9DB9E808}" {
+       Name "Header"
+       Slot LayoutSlot "{6AC062AF9DB9E809}" {
+       }
+       {
+        VerticalLayoutWidgetClass "{6AC062AF9DB9E8A0}" {
+         Name "TitleField"
+         Slot LayoutSlot "{6AC062AF9DB9E8A1}" {
+          SizeMode Fill
+          Padding 0 0 16 0
+         }
+        }
+        TextWidgetClass "{6AC062AF9DB9E806}" {
+         Name "Count"
+         Slot LayoutSlot "{6AC062AF9DB9E807}" {
+          VerticalAlign 1
+         }
+         Color 0.761 0.392 0.078 1
+         Text ""
+         "Font Size" 26
+         "Min Font Size" 26
+         FontProperties FontProperties "{6AC062AF9DB9E805}" {
+          Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+         }
+        }
+       }
+      }
+      ImageWidgetClass "{6AC062AF9DB9E80A}" {
+       Name "Line"
+       Slot LayoutSlot "{6AC062AF9DB9E80B}" {
+        Padding 0 6 0 6
+       }
+       Color 0.761 0.392 0.078 1
+       Size 480 2
+      }
+      TextWidgetClass "{6AC062AF9DB9E80D}" {
+       Name "Message"
+       Slot LayoutSlot "{6AC062AF9DB9E80E}" {
+        Padding 0 4 0 4
+       }
+       Color 0.8 0.8 0.8 1
+       Text ""
+       "Font Size" 18
+       "Min Font Size" 18
+       FontProperties FontProperties "{6AC062AF9DB9E80C}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      HorizontalLayoutWidgetClass "{6AC062AF9DB9E813}" {
+       Name "Columns"
+       Slot LayoutSlot "{6AC062AF9DB9E814}" {
+       }
+       {
+        VerticalLayoutWidgetClass "{6AC062AF9DB9E80F}" {
+         Name "Column0"
+         Slot LayoutSlot "{6AC062AF9DB9E810}" {
+          Padding 0 0 20 0
+         }
+        }
+        VerticalLayoutWidgetClass "{6AC062AF9DB9E811}" {
+         Name "Column1"
+         Slot LayoutSlot "{6AC062AF9DB9E812}" {
+         }
+        }
+       }
+      }
+      TextWidgetClass "{6AC062AF9DB9E816}" {
+       Name "Footer"
+       Slot LayoutSlot "{6AC062AF9DB9E817}" {
+        Padding 0 6 0 0
+       }
+       Color 0.6 0.6 0.6 1
+       Text ""
+       "Font Size" 15
+       "Min Font Size" 15
+       FontProperties FontProperties "{6AC062AF9DB9E815}" {
+        Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+       }
+      }
+      HorizontalLayoutWidgetClass "{6AC062AF9DB9E8A2}" {
+       Name "Buttons"
+       Slot LayoutSlot "{6AC062AF9DB9E8A3}" {
+        Padding 0 10 0 0
+       }
+       {
+        ButtonWidgetClass "{6AC062AF9DB9E8A4}" : "{08CF3B69CB1ACBC4}UI/layouts/WidgetLibrary/Buttons/WLib_NavigationButton.layout" {
+         Name "Apply"
+         Slot LayoutSlot "{6AC062AF9DB9E8A5}" {
+          Padding 0 0 24 0
+         }
+         components {
+          SCR_InputButtonComponent "{5D346C3DD81D95CD}" {
+           m_sSoundClicked "SOUND_FE_BUTTON_CONFIRM"
+           m_sActionName "MenuSave"
+           m_sLabel "Save names"
+          }
+         }
+        }
+        ButtonWidgetClass "{6AC062AF9DB9E8A6}" : "{08CF3B69CB1ACBC4}UI/layouts/WidgetLibrary/Buttons/WLib_NavigationButton.layout" {
+         Name "Back"
+         Slot LayoutSlot "{6AC062AF9DB9E8A7}" {
+          Padding 0 0 24 0
+         }
+         components {
+          SCR_InputButtonComponent "{5D346C3DD81D95CD}" {
+           m_sSoundClicked "SOUND_FE_BUTTON_CANCEL"
+           m_sActionName "MenuBack"
+           m_sLabel "Cancel"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,102 @@
+SizeLayoutWidgetClass {
+ Name "PPS_SquadMember"
+ "Ignore Cursor" 1
+ AllowWidthOverride 1
+ WidthOverride 480
+ AllowHeightOverride 1
+ HeightOverride 202
+ {
+  VerticalLayoutWidgetClass "{6AC062AF9DB9E32B}" {
+   Name "Content"
+   Slot AlignableSlot "{6AC062AF9DB9E32C}" {
+    Padding 0 6 0 8
+    HorizontalAlign 3
+    VerticalAlign 3
+   }
+   {
+    TextWidgetClass "{6AC062AF9DB9E31D}" {
+     Name "Name"
+     Slot LayoutSlot "{6AC062AF9DB9E31E}" {
+     }
+     Color 1 1 1 1
+     Text ""
+     "Font Size" 20
+     "Min Font Size" 20
+     FontProperties FontProperties "{6AC062AF9DB9E31C}" {
+      Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+     }
+    }
+    VerticalLayoutWidgetClass "{6AC062AF9DB9E380}" {
+     Name "NameField"
+     Slot LayoutSlot "{6AC062AF9DB9E381}" {
+      HorizontalAlign 3
+     }
+    }
+    TextWidgetClass "{6AC062AF9DB9E32E}" {
+     Name "Abilities"
+     Slot LayoutSlot "{6AC062AF9DB9E32F}" {
+     }
+     Color 0.9 0.9 0.9 1
+     Text ""
+     "Font Size" 15
+     "Min Font Size" 15
+     FontProperties FontProperties "{6AC062AF9DB9E32D}" {
+      Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+     }
+    }
+    TextWidgetClass "{6AC062AF9DB9E320}" {
+     Name "Status"
+     Slot LayoutSlot "{6AC062AF9DB9E321}" {
+     }
+     Color 1 1 1 1
+     Text ""
+     "Font Size" 17
+     "Min Font Size" 17
+     Wrap 1
+     FontProperties FontProperties "{6AC062AF9DB9E31F}" {
+      Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+     }
+    }
+    TextWidgetClass "{6AC062AF9DB9E323}" {
+     Name "Weapons"
+     Slot LayoutSlot "{6AC062AF9DB9E324}" {
+     }
+     Color 0.9 0.9 0.9 1
+     Text ""
+     "Font Size" 17
+     "Min Font Size" 17
+     Wrap 1
+     FontProperties FontProperties "{6AC062AF9DB9E322}" {
+      Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+     }
+    }
+    TextWidgetClass "{6AC062AF9DB9E326}" {
+     Name "Worn"
+     Slot LayoutSlot "{6AC062AF9DB9E327}" {
+     }
+     Color 0.7 0.7 0.7 1
+     Text ""
+     "Font Size" 15
+     "Min Font Size" 15
+     Wrap 1
+     FontProperties FontProperties "{6AC062AF9DB9E325}" {
+      Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+     }
+    }
+    TextWidgetClass "{6AC062AF9DB9E329}" {
+     Name "Carried"
+     Slot LayoutSlot "{6AC062AF9DB9E32A}" {
+     }
+     Color 0.7 0.7 0.7 1
+     Text ""
+     "Font Size" 15
+     "Min Font Size" 15
+     Wrap 1
+     FontProperties FontProperties "{6AC062AF9DB9E328}" {
+      Font "{3E7733BAC8C831F6}UI/Fonts/RobotoCondensed/RobotoCondensed_Regular.fnt"
+     }
+    }
+   }
+  }
+ }
+}
