@@ -32,6 +32,12 @@ For a dedicated server, add it to `game.mods` in the server config:
 
 The settings are in `PersistentPlayerSquad/config.json` in the server profile, created on the first start.
 
+## Compatibility
+
+**Do not combine this addon with [Enhanced AI Squad Commands](https://reforger.armaplatform.com/workshop/6A64D360613AD99A).**
+That mod removes soldiers from the main squad when it puts them into a fireteam. This addon treats them as dismissed and
+deletes them from the save, so they do not come back.
+
 ## Repository
 
 | Path | Content |
@@ -55,3 +61,8 @@ need Windows, the game and the Arma Reforger Server from Steam.
 - The test servers have their own profiles, `profile_pps_test` and `profile_pps_test_mods` in the server folder.
 - The test with mods expects the other mods in `profile\addons` in the server folder, downloaded by a normal server
   start. Their IDs are listed in the script.
+
+## Credits
+
+The additional orders were inspired by [Enhanced AI Squad Commands](https://reforger.armaplatform.com/workshop/6A64D360613AD99A)
+by BZTE.

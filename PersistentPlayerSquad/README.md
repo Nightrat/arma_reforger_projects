@@ -24,6 +24,12 @@ Saved for each squad member:
 
 Not saved: position, orders, the chambered round, rank and biography.
 
+## Compatibility
+
+**Do not combine this addon with [Enhanced AI Squad Commands](https://reforger.armaplatform.com/workshop/6A64D360613AD99A).**
+That mod removes soldiers from the main squad when it puts them into a fireteam. This addon treats them as dismissed and
+deletes them from the save, so they do not come back.
+
 ## Experience
 
 - A soldier gains 10 XP for each enemy soldier killed and 2 XP for each minute in combat. Killing friendlies or
@@ -138,3 +144,8 @@ your values are kept. The previous file stays next to it as `config.json.bak.jso
 addon version is never overwritten. Edit the file only while the server is stopped, a change in the game overwrites it.
 
 A squad is also saved about 5 seconds after a member joins, leaves or dies.
+
+## Credits
+
+The additional orders were inspired by [Enhanced AI Squad Commands](https://reforger.armaplatform.com/workshop/6A64D360613AD99A)
+by BZTE.
