@@ -1,0 +1,8 @@
+GameProject {
+ ID "ConflictCommander"
+ GUID "6E68859730536835"
+ TITLE "Conflict PvE - AI Commander"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+}
