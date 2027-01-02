@@ -74,14 +74,15 @@ Changes apply immediately and are saved to `ConflictCommander/config.json` in th
 
 ### Debug markers
 
-For testing: shows the squads of the commander and their waypoints on the map of **all** players, updated every 5 seconds.
+For testing: shows the AI groups on the map of **all** players, updated every 5 seconds.
 Zoom in to see the texts.
 
-- Dot: squad with real soldiers. Circle: simulated squad. The text has its number, soldiers and order. Squads close together
-  share a marker.
-- Shield or destroy symbol: waypoint to defend or attack a base, with the squads that are still on their way.
+- Dot: real soldiers. Circle: simulated, or a patrol that the game has not created yet because no player came near.
+- Red: squads of the commander, with number, soldiers and order. Squads close together share a marker.
+- Orange: Soviet patrols and base defenders of the normal Conflict. Blue: those of the US. Green: others.
+- Red shield or destroy symbol: waypoint of a squad to defend or attack a base, with the squads that are still on their way.
 
-Patrols and the soldiers of the bases are not shown, they belong to the game and not to the commander.
+Waypoints of patrols and defenders are not shown.
 
 A `config.json` from an older version gets the new line as soon as any setting is changed in the game. Until then add
 `"m_bShowDebugMarker": true` yourself, or use the checkbox.

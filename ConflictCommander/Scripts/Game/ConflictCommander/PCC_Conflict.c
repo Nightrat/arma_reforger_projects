@@ -173,6 +173,16 @@ modded class SCR_CampaignMilitaryBaseComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	void PCC_GetDefenderGroups(notnull array<SCR_AIGroup> groups)
+	{
+		foreach (SCR_AIGroup group : m_aDefendersGroups)
+		{
+			if (group)
+				groups.Insert(group);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
 	bool PCC_HasPatrols()
 	{
 		foreach (SCR_AmbientPatrolSpawnPointComponent patrol : m_aRemnants)

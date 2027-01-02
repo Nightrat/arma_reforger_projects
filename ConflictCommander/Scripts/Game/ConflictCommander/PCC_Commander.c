@@ -81,14 +81,14 @@ class PCC_Commander
 	//------------------------------------------------------------------------------------------------
 	void UpdateDebugMarkers()
 	{
-		m_DebugMarkers.Update(m_aSquads);
+		m_DebugMarkers.Update(m_aSquads, m_Campaign);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! For the self-test
 	bool TestDebugMarkers()
 	{
-		return m_DebugMarkers.Test(m_aSquads);
+		return m_DebugMarkers.Test(m_aSquads, m_Campaign);
 	}
 
 	//------------------------------------------------------------------------------------------------

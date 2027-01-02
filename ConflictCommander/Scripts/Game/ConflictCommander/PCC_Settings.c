@@ -22,7 +22,7 @@ class PCC_Config
 	float m_fManpowerMinPercent = 25;				//!< Income left when OPFOR has lost all bases, 100 = bases do not matter
 	int m_iSoldiersMax = 18;						//!< Soldiers under direct command at the same time
 	int m_iSoldiersMaxPerPlayer = 6;
-	bool m_bShowDebugMarker = false;				//!< Squads and their waypoints on the map of all players, see PCC_DebugMarkers
+	bool m_bShowDebugMarker = false;				//!< AI groups on the map of all players, see PCC_DebugMarkers
 
 	//------------------------------------------------------------------------------------------------
 	float GetSpawnDistanceMax()
