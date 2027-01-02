@@ -458,11 +458,7 @@ class PPS_SquadManager
 	//------------------------------------------------------------------------------------------------
 	void OnCharacterKilled(notnull SCR_InstigatorContextData context)
 	{
-		if (!m_Config.m_bEnabled)
-			return;
-
-		m_Players.OnCharacterKilled(context.GetVictimEntity());
-		if (!m_Config.m_bExperience || !PPS_Experience.IsEnemyKill(context))
+		if (!m_Config.m_bEnabled || !m_Config.m_bExperience || !PPS_Experience.IsEnemyKill(context))
 			return;
 
 		SCR_ChimeraCharacter killer = SCR_ChimeraCharacter.Cast(context.GetKillerEntity());

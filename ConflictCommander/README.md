@@ -69,7 +69,22 @@ Changes apply immediately and are saved to `ConflictCommander/config.json` in th
 | Manpower reserve | 30 | `m_fManpowerMax` |
 | Maximum soldiers | 18 | `m_iSoldiersMax` |
 | Maximum soldiers per player | 6 | `m_iSoldiersMaxPerPlayer` |
+| Show debug markers | off | `m_bShowDebugMarker`, see below |
 | Manpower at the start | 12 | `m_fManpowerStart`, only in the file |
+
+### Debug markers
+
+For testing: shows the squads of the commander and their waypoints on the map of **all** players, updated every 5 seconds.
+Zoom in to see the texts.
+
+- Dot: squad with real soldiers. Circle: simulated squad. The text has its number, soldiers and order. Squads close together
+  share a marker.
+- Shield or destroy symbol: waypoint to defend or attack a base, with the squads that are still on their way.
+
+Patrols and the soldiers of the bases are not shown, they belong to the game and not to the commander.
+
+A `config.json` from an older version gets the new line as soon as any setting is changed in the game. Until then add
+`"m_bShowDebugMarker": true` yourself, or use the checkbox.
 
 ## Limits
 

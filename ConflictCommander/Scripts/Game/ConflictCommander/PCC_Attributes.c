@@ -27,7 +27,7 @@ class PCC_SliderSetting : SCR_BaseValueListEditorAttribute
 
 	//------------------------------------------------------------------------------------------------
 	//! \return Null where the setting must not be shown or changed
-	protected PCC_Commander GetCommander(Managed item, SCR_AttributesManagerEditorComponent manager)
+	static PCC_Commander GetCommander(Managed item, SCR_AttributesManagerEditorComponent manager)
 	{
 		// Without a manager this is the savegame, but config.json is the only place for these settings.
 		if (!manager || !manager.GetManager() || manager.GetManager().IsLimited())
@@ -196,4 +196,62 @@ class PCC_SoldiersPlayerSetting : PCC_SliderSetting
 {
 	override protected float GetValue(notnull PCC_Config config) { return config.m_iSoldiersMaxPerPlayer; }
 	override protected void SetValue(notnull PCC_Config config, float value) { config.m_iSoldiersMaxPerPlayer = Math.Round(value); }
+}
+
+//------------------------------------------------------------------------------------------------
+[BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
+class PCC_DebugMarkerSetting : SCR_BaseEditorAttribute
+{
+	//------------------------------------------------------------------------------------------------
+	override bool IsSerializable()
+	{
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override SCR_BaseEditorAttributeVar ReadVariable(Managed item, SCR_AttributesManagerEditorComponent manager)
+	{
+		if (!PCC_SliderSetting.GetCommander(item, manager))
+			return null;
+
+		return SCR_BaseEditorAttributeVar.CreateBool(PCC_Settings.Get().m_bShowDebugMarker);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void WriteVariable(Managed item, SCR_BaseEditorAttributeVar var, SCR_AttributesManagerEditorComponent manager, int playerID)
+	{
+		PCC_Commander commander = PCC_SliderSetting.GetCommander(item, manager);
+		if (commander && var)
+			Apply(commander, var.GetBool(), playerID);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void Apply(notnull PCC_Commander commander, bool value, int playerID)
+	{
+		PCC_Config config = PCC_Settings.Get();
+		const bool from = config.m_bShowDebugMarker;
+		if (value == from)
+			return;
+
+		string name;
+		if (m_UIInfo)
+			name = m_UIInfo.GetName();
+
+		config.m_bShowDebugMarker = value;
+		commander.OnSettingChanged(name, from, value, playerID);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! For the self-test, like PCC_SliderSetting.Test
+	bool Test(notnull PCC_Commander commander)
+	{
+		const bool before = PCC_Settings.Get().m_bShowDebugMarker;
+		Apply(commander, !before, 0);
+		PCC_Settings.Load();
+		const bool changed = PCC_Settings.Get().m_bShowDebugMarker;
+
+		Apply(commander, before, 0);
+		PCC_Settings.Load();
+		return changed != before && PCC_Settings.Get().m_bShowDebugMarker == before;
+	}
 }

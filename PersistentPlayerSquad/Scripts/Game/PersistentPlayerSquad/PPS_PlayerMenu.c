@@ -110,7 +110,7 @@ class PPS_PlayerMenu : ChimeraMenuBase
 		string footer;
 		if (state & PPS_EPlayerView.SAVES_LOADOUT && !(state & PPS_EPlayerView.FILE_ERROR))
 		{
-			footer = "Your loadout returns when you rejoin. It is lost when you die.";
+			footer = "Your loadout returns when you rejoin or respawn.";
 			if (secondsSinceSave >= 0)
 				footer += string.Format(" Last saved: %1 s ago", secondsSinceSave);
 		}

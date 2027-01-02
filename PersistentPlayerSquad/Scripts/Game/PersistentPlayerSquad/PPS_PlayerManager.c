@@ -1,4 +1,4 @@
-//! One connected player, or the body they left behind when the connection was lost.
+//! One connected player
 class PPS_PlayerSession
 {
 	string m_sPlayerUid;
@@ -13,8 +13,8 @@ class PPS_PlayerSession
 
 //------------------------------------------------------------------------------------------------
 //! Server only. Saves the face, face paint, voice and loadout of the players themselves.
-//! Face, paint and voice are restored whenever the player spawns. The loadout is saved while the player lives, returns with
-//! the next spawn and is lost when the player dies.
+//! Face, paint and voice are restored whenever the player spawns. The loadout is saved while the player lives and
+//! returns with every new spawn, also after dying.
 class PPS_PlayerManager
 {
 	protected static const float SAVE_DELAY = 5;
@@ -22,7 +22,6 @@ class PPS_PlayerManager
 	protected ref PPS_Config m_Config;
 	protected bool m_bOtherFaceEditor;
 	protected ref map<int, ref PPS_PlayerSession> m_mSessions = new map<int, ref PPS_PlayerSession>();
-	protected ref array<ref PPS_PlayerSession> m_aLeftBodies = {};	//!< Vanilla keeps the body for a reconnect
 	protected ref map<int, SCR_ChimeraCharacter> m_mSpawned = new map<int, SCR_ChimeraCharacter>(); //!< New characters with their default loadout
 	protected ref map<string, ref array<ref PPS_Face>> m_mFaces = new map<string, ref array<ref PPS_Face>>(); //!< Faction key, faces
 	protected ref map<int, string> m_mSentLoadouts = new map<int, string>(); //!< Player id, what their open window shows
@@ -74,45 +73,6 @@ class PPS_PlayerManager
 
 		Save(session);
 		m_mSessions.Remove(playerId);
-
-		for (int i = m_aLeftBodies.Count() - 1; i >= 0; i--)
-		{
-			if (!m_aLeftBodies[i].m_Character)
-				m_aLeftBodies.Remove(i);
-		}
-
-		if (session.m_Character)
-			m_aLeftBodies.Insert(session);
-	}
-
-	//------------------------------------------------------------------------------------------------
-	void OnCharacterKilled(IEntity victim)
-	{
-		if (!victim)
-			return;
-
-		foreach (int playerId, PPS_PlayerSession session : m_mSessions)
-		{
-			if (session.m_Character == victim)
-				LoseLoadout(session);
-		}
-
-		foreach (PPS_PlayerSession session : m_aLeftBodies)
-		{
-			if (session.m_Character == victim)
-				LoseLoadout(session);
-		}
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! The body keeps the equipment, so the player must not get it a second time.
-	protected void LoseLoadout(notnull PPS_PlayerSession session)
-	{
-		session.m_Character = null;
-		session.m_Data.m_bHasLoadout = false;
-		session.m_Data.m_aEquipment = {};
-		session.m_Data.m_iActiveWeaponSlot = -1;
-		Write(session);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -125,7 +85,6 @@ class PPS_PlayerManager
 			session = new PPS_PlayerSession();
 			session.m_sPlayerUid = playerUid;
 			m_mSessions.Set(playerId, session);
-			ForgetLeftBodies(playerUid);
 		}
 
 		SCR_ChimeraCharacter character = GetCharacter(playerId);
@@ -147,16 +106,6 @@ class PPS_PlayerManager
 
 		if (GetTime() >= session.m_fNextSave)
 			Save(session);
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected void ForgetLeftBodies(string playerUid)
-	{
-		for (int i = m_aLeftBodies.Count() - 1; i >= 0; i--)
-		{
-			if (m_aLeftBodies[i].m_sPlayerUid == playerUid)
-				m_aLeftBodies.Remove(i);
-		}
 	}
 
 	//------------------------------------------------------------------------------------------------

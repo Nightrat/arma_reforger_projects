@@ -17,7 +17,7 @@ class PCC_SelfTest
 	protected static const float SETTLE_TIME = 10;
 	protected static const float TIME_FACTOR = 20;
 	protected static const float TIMEOUT = 300;
-	protected static const int SETTING_COUNT = 10;
+	protected static const int SETTING_COUNT = 11;
 
 	protected PCC_Commander m_Commander;
 	protected SCR_GameModeCampaign m_Campaign;
@@ -164,6 +164,9 @@ class PCC_SelfTest
 		if (!m_bSettingsWork)
 			result = "FAILED because of the settings, otherwise: " + result;
 
+		if (!m_Commander.TestDebugMarkers())
+			result = "FAILED because of the debug markers, otherwise: " + result;
+
 		PCC_Commander.Log(string.Format("TEST %1 %2 after %3 s", typename.EnumToString(PCC_ETestPhase, m_ePhase), result, m_fRealTime));
 		PCC_Commander.Log("TEST finished");
 	}
@@ -174,6 +177,9 @@ class PCC_SelfTest
 		m_bRunning = true;
 		m_Commander.LogBases();
 		m_bSettingsWork = TestSettings();
+
+		// Not saved. Shows the markers during the whole test, Finish checks them.
+		PCC_Settings.Get().m_bShowDebugMarker = true;
 
 		SCR_CampaignFaction blufor = m_Campaign.GetFactionByEnum(SCR_ECampaignFaction.BLUFOR);
 		SCR_CampaignFaction opfor = m_Campaign.GetFactionByEnum(SCR_ECampaignFaction.OPFOR);
@@ -377,8 +383,10 @@ class PCC_SelfTest
 				continue;
 
 			own++;
-			PCC_SliderSetting setting = PCC_SliderSetting.Cast(BaseContainerTools.CreateInstanceFromContainer(attributes.Get(i)));
-			if (setting && setting.Test(m_Commander))
+			Managed setting = BaseContainerTools.CreateInstanceFromContainer(attributes.Get(i));
+			PCC_SliderSetting slider = PCC_SliderSetting.Cast(setting);
+			PCC_DebugMarkerSetting debugMarker = PCC_DebugMarkerSetting.Cast(setting);
+			if ((slider && slider.Test(m_Commander)) || (debugMarker && debugMarker.Test(m_Commander)))
 				working++;
 			else
 				PCC_Commander.Log("TEST setting does not work: " + attributes.Get(i).GetClassName());

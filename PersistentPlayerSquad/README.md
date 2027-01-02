@@ -91,10 +91,9 @@ and applies it for everyone, closing the window without saving undoes it.
 - You keep face, paint and voice whenever you spawn, also after dying. Without a choice you keep the first random face and
   voice. Your name stays your player name.
 - Until you choose a face paint, the game decides: it paints special forces players.
-- Your loadout is saved while you live. If you leave alive, you get it back when you spawn after returning, instead of
-  the one chosen in the spawn menu. This costs no supplies.
-- When you die, the saved loadout is lost and you spawn with the normal equipment. This also applies if your body is
-  killed after you lost the connection.
+- Your loadout is saved while you live. You get it back whenever you spawn, also after dying, instead of the one chosen in
+  the spawn menu. This costs no supplies.
+- After dying you get the last save, which is up to `m_iAutosaveSeconds` old. Your body keeps its equipment too.
 - Each faction has its own face, paint, voice and loadout. Wounds and position of players are not saved.
 - If SH-IdentityEditor is loaded, it manages faces and voices and this addon only saves the loadout.
 - The window does not open over another menu, for example the Game Master interface. Change the key under Controls,
@@ -126,7 +125,7 @@ Delete a player's files while they are offline to reset the squad or the player.
 | `m_bPersistHealth` | true | Restore wounds; if off, members return healthy |
 | `m_bPersistSkill` | true | Restore skill, perception and experience; if off, members return with the defaults and 0 XP |
 | `m_bPersistPlayerIdentity` | true | Players can choose face, paint and voice and keep them; if off, they are random |
-| `m_bPersistPlayerEquipment` | true | Players who leave alive return with their loadout |
+| `m_bPersistPlayerEquipment` | true | Players get their saved loadout whenever they spawn, also after dying |
 | `m_iAutosaveSeconds` | 60 | Save interval, at least 5 |
 | `m_fSpawnRadius` | 10 | Maximum spawn distance from the player in metres |
 | `m_bExperience` | true | Members gain experience |

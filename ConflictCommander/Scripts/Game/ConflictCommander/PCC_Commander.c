@@ -36,6 +36,7 @@ class PCC_Commander
 	protected float m_fNextCounterattack;
 	protected int m_iNextSquadId = 1;
 
+	protected ref PCC_DebugMarkers m_DebugMarkers = new PCC_DebugMarkers();
 	protected ref PCC_SelfTest m_SelfTest;
 
 	//------------------------------------------------------------------------------------------------
@@ -74,6 +75,20 @@ class PCC_Commander
 
 		// A shorter interval starts now.
 		m_fNextCounterattack = Math.Min(m_fNextCounterattack, m_fTime + PCC_Settings.Get().m_fCounterattackMinutes * 60);
+		UpdateDebugMarkers();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	void UpdateDebugMarkers()
+	{
+		m_DebugMarkers.Update(m_aSquads);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! For the self-test
+	bool TestDebugMarkers()
+	{
+		return m_DebugMarkers.Test(m_aSquads);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -95,6 +110,7 @@ class PCC_Commander
 
 		UpdateSquads(timeSlice, players);
 		UpdateAttacks();
+		UpdateDebugMarkers();
 
 		if (m_fTime < m_fNextThink)
 			return;
@@ -102,6 +118,7 @@ class PCC_Commander
 		m_fNextThink = m_fTime + PCC_Settings.THINK_INTERVAL;
 		ReinforceBases(players);
 		Counterattack(players);
+		UpdateDebugMarkers();
 	}
 
 	//------------------------------------------------------------------------------------------------

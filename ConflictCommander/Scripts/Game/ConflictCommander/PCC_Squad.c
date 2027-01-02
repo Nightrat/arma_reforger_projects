@@ -111,6 +111,23 @@ class PCC_Squad
 	}
 
 	//------------------------------------------------------------------------------------------------
+	bool IsDefending()
+	{
+		return m_bDefend;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return False if the squad has no waypoint at the moment
+	bool GetWaypointPosition(out vector position)
+	{
+		if (!m_Waypoint)
+			return false;
+
+		position = m_Waypoint.GetOrigin();
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	void SetTarget(notnull SCR_CampaignMilitaryBaseComponent target)
 	{
 		m_Target = target;

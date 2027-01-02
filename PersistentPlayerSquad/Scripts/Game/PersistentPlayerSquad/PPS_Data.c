@@ -79,7 +79,7 @@ class PPS_PlayerData : PPS_LoadoutData
 	string m_sFaction;
 	ref PPS_IdentityData m_Identity = new PPS_IdentityData(); //!< No head = not known yet. The name is only informative.
 	int m_iFacePaint = -1; //!< 0 = none, otherwise the number of the pattern. Negative = never chosen
-	bool m_bHasLoadout; //!< False after dying
+	bool m_bHasLoadout; //!< False until the first save
 }
 
 //------------------------------------------------------------------------------------------------

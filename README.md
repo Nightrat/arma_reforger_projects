@@ -9,7 +9,7 @@ restart or in another scenario on the same server.
 - **Experience**: soldiers improve through kills and time in combat, and lose everything when they die
 - **Squad window** (F11): live state of your squad, with renaming of the squad and its soldiers (F2)
 - **More orders**: fall back to me, find cover, formation and stance in the game's command menu
-- **Your own soldier** (Shift+F11): choose face, face paint and voice, and keep your loadout if you leave alive
+- **Your own soldier** (Shift+F11): choose face, face paint and voice, and keep your loadout when you rejoin or respawn
 - **Settings in the game**: Game Masters can change most settings without a server restart
 
 It works in scenarios with the vanilla AI commanding (Game Master, Conflict, Plain), without scenario edits.
