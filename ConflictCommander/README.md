@@ -75,7 +75,8 @@ Changes apply immediately and are saved to `ConflictCommander/config.json` in th
 
 - Infantry only, no vehicles or artillery.
 - Only Arland has a scenario file.
-- The commander's squads, manpower and memory of failed attacks are not in the savegame. After loading it starts fresh.
+- Savegames include the commander: its manpower, squads, timers and failed attacks. In saves from before this was added it
+  starts fresh.
 
 ## Development
 
@@ -83,8 +84,23 @@ Changes apply immediately and are saved to `ConflictCommander/config.json` in th
 Script parameters for tests: `-pccEnable` turns the addon on without the scenario file, `-pccSelfTest <1-5>` plays one
 situation from [PCC_SelfTest.c](Scripts/Game/ConflictCommander/PCC_SelfTest.c).
 
-`ConflictCommander_test.bat` starts a server that only this PC can reach, then the game. Its server parameter
-`-pccGameMaster` gives everyone who joins Game Master rights. Never use it on a public server.
+`ConflictCommander_test.bat` starts a server on UDP port 2003, then the game. It asks for a password once and keeps it in
+`password.txt` in the server profile `profile_pcc_play`, delete the file to choose a new one. The addon checks the password
+itself (`-pccPassword`): it is sent unencrypted and appears in the logs, so never use an important one. Everyone with the
+password is Game Master (`-pccGameMaster`), so only give it to people you trust.
+
+Other players join with `ConflictCommander_join.bat`. They need the same version of the folders `ConflictCommander` and
+`PersistentPlayerSquad` next to it. If Workshop mods are missing in their game, the file downloads all of them into a folder
+`mods` next to it. That needs the free Steam tool "Arma Reforger Server". Delete `mods` to download newer versions, and start
+the normal server on the host from time to time, so that both sides have the same ones. When the mod list changes, change it
+in both `.bat` files.
+
+It also loads the Veterans addon from this project folder and 10 other mods of `Config_GameMaster-Everon.json` from the
+download folder of the normal server. The Darc mods are left out, they would add enemies the commander does not control.
+
+It saves the match every 2 minutes while somebody plays (`-pccAutosave 2`) and asks at the start whether to continue the
+last one (`-loadSessionSave`) or to start a new one. Loading needs `ArmaReforgerServer.exe`, the diagnostic server runs out
+of memory.
 
 Keep `resourceDatabase.rdb`. Without it the game ignores the changed Game Master list and the settings are missing. The
 Workbench writes it when it opens the addon.

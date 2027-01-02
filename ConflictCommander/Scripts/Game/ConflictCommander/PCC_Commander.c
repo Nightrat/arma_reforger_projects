@@ -554,6 +554,131 @@ class PCC_Commander
 	}
 
 	//------------------------------------------------------------------------------------------------
+	PCC_SavedCommander GetSavedState()
+	{
+		PCC_SavedCommander state = new PCC_SavedCommander();
+		state.m_fManpower = m_fManpower;
+		state.m_fTime = m_fTime;
+		state.m_fNextCounterattack = m_fNextCounterattack;
+		state.m_iNextSquadId = m_iNextSquadId;
+
+		foreach (PCC_Squad squad : m_aSquads)
+		{
+			if (!squad.GetTarget() || squad.GetStrength() == 0)
+				continue;
+
+			state.m_aSquadIds.Insert(squad.GetId());
+			state.m_aSquadPrefabs.Insert(squad.GetPrefab());
+			state.m_aSquadStrengths.Insert(squad.GetStrength());
+			state.m_aSquadPositions.Insert(squad.GetPosition());
+			state.m_aSquadTargets.Insert(squad.GetTarget().GetOwner().GetOrigin());
+		}
+
+		foreach (SCR_CampaignMilitaryBaseComponent base, PCC_AttackRecord record : m_mAttacks)
+		{
+			if (!base)
+				continue;
+
+			state.m_aAttackBases.Insert(base.GetOwner().GetOrigin());
+			state.m_aAttackFailures.Insert(record.m_iFailures);
+			state.m_aAttackLastFailures.Insert(record.m_fLastFailure);
+			state.m_aAttackActive.Insert(record.m_bActive);
+		}
+
+		foreach (SCR_CampaignMilitaryBaseComponent base, float time : m_mLastReinforced)
+		{
+			if (!base)
+				continue;
+
+			state.m_aReinforcedBases.Insert(base.GetOwner().GetOrigin());
+			state.m_aReinforcedTimes.Insert(time);
+		}
+
+		if (m_SelfTest)
+			LogState("Saved");
+
+		return state;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Continues a match from the savegame
+	void Restore(notnull PCC_SavedCommander state)
+	{
+		m_fManpower = state.m_fManpower;
+		m_fTime = state.m_fTime;
+		m_fNextCounterattack = state.m_fNextCounterattack;
+		m_iNextSquadId = state.m_iNextSquadId;
+
+		foreach (int i, vector position : state.m_aAttackBases)
+		{
+			SCR_CampaignMilitaryBaseComponent base = FindBase(position);
+			if (!base)
+				continue;
+
+			PCC_AttackRecord record = new PCC_AttackRecord();
+			record.m_iFailures = state.m_aAttackFailures[i];
+			record.m_fLastFailure = state.m_aAttackLastFailures[i];
+			record.m_bActive = state.m_aAttackActive[i];
+			m_mAttacks.Set(base, record);
+		}
+
+		foreach (int i, vector position : state.m_aReinforcedBases)
+		{
+			SCR_CampaignMilitaryBaseComponent base = FindBase(position);
+			if (base)
+				m_mLastReinforced.Set(base, state.m_aReinforcedTimes[i]);
+		}
+
+		foreach (int i, string prefab : state.m_aSquadPrefabs)
+		{
+			SCR_CampaignMilitaryBaseComponent target = FindBase(state.m_aSquadTargets[i]);
+			if (!target)
+				continue;
+
+			PCC_Squad squad = PCC_Squad.Create(prefab, state.m_aSquadPositions[i], state.m_aSquadIds[i]);
+			if (!squad)
+				continue;
+
+			squad.ApplyVirtualLosses(squad.GetStrength() - state.m_aSquadStrengths[i]);
+			squad.SetTarget(target);
+			m_aSquads.Insert(squad);
+		}
+
+		LogState("Continues the saved match");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected SCR_CampaignMilitaryBaseComponent FindBase(vector position)
+	{
+		array<SCR_CampaignMilitaryBaseComponent> bases = {};
+		m_Campaign.GetBaseManager().GetBases(bases);
+		foreach (SCR_CampaignMilitaryBaseComponent base : bases)
+		{
+			if (vector.DistanceXZ(base.GetOwner().GetOrigin(), position) < 5)
+				return base;
+		}
+
+		return null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void LogState(string title)
+	{
+		Log(string.Format("%1: manpower %2, next counterattack in %3 s, next squad number %4", title, Math.Round(m_fManpower), Math.Round(m_fNextCounterattack - m_fTime), m_iNextSquadId));
+		foreach (PCC_Squad squad : m_aSquads)
+		{
+			if (squad.GetTarget())
+				Log(string.Format("- squad %1 with %2 soldiers at %3 on the way to %4", squad.GetId(), squad.GetStrength(), squad.GetPosition().ToString(false), GetName(squad.GetTarget())));
+		}
+
+		foreach (SCR_CampaignMilitaryBaseComponent base, PCC_AttackRecord record : m_mAttacks)
+		{
+			if (base)
+				Log(string.Format("- %1: %2 failed attacks, last %3 s ago, attack running: %4", GetName(base), record.m_iFailures, Math.Round(m_fTime - record.m_fLastFailure), record.m_bActive));
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
 	float GetManpower()
 	{
 		return m_fManpower;

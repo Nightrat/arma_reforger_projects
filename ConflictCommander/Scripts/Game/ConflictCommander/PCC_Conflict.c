@@ -2,6 +2,7 @@
 modded class SCR_GameModeCampaign
 {
 	protected ref PCC_Commander m_PCC_Commander;
+	protected ref PCC_SavedCommander m_PCC_SavedCommander;
 
 	//------------------------------------------------------------------------------------------------
 	override protected void OnStarted()
@@ -12,6 +13,17 @@ modded class SCR_GameModeCampaign
 			return;
 
 		m_PCC_Commander = new PCC_Commander(this);
+		if (m_PCC_SavedCommander)
+			m_PCC_Commander.Restore(m_PCC_SavedCommander);
+
+		m_PCC_SavedCommander = null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The savegame is read before the match starts
+	void PCC_SetSavedCommander(PCC_SavedCommander state)
+	{
+		m_PCC_SavedCommander = state;
 	}
 
 	//------------------------------------------------------------------------------------------------

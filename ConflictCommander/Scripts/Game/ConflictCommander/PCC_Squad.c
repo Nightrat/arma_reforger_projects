@@ -14,6 +14,7 @@ class PCC_Squad
 	protected vector m_vPosition;
 	protected float m_fTimeAtTarget;
 	protected int m_iId;
+	protected ResourceName m_sPrefab;
 
 	//------------------------------------------------------------------------------------------------
 	static PCC_Squad Create(ResourceName prefab, vector position, int id)
@@ -37,7 +38,9 @@ class PCC_Squad
 			return null;
 		}
 
-		return new PCC_Squad(group, position, id);
+		PCC_Squad squad = new PCC_Squad(group, position, id);
+		squad.m_sPrefab = prefab;
+		return squad;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -69,6 +72,12 @@ class PCC_Squad
 	int GetId()
 	{
 		return m_iId;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	ResourceName GetPrefab()
+	{
+		return m_sPrefab;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -287,7 +296,7 @@ class PCC_Squad
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The commander starts fresh after loading. Squads from the savegame would stand around without orders.
+	//! The commander saves and restores its squads itself. Groups from the savegame would stand around without orders.
 	protected static void HideFromSaveGame(IEntity entity)
 	{
 		PersistenceSystem persistence = PersistenceSystem.GetInstance();
